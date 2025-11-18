@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Map - Kabarak University</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; }
+        
+        header { background: #8B5FBF; color: white; padding: 1rem 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .map-container { height: 70vh; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        
+        .location-info { background: white; padding: 20px; border-radius: 10px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SMART CAMPUS</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
+                <li><a href="{{ url_for('campus_map') }}">Campus Map</a></li>
+                <li><a href="{{ url_for('timetable') }}">Timetable</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Kabarak University Interactive Campus Map</h1>
+        <p>Click on any building to see details and get directions</p>
+        
+        <div id="map" class="map-container"></div>
+        
+        <div class="location-info" id="locationInfo">
+            <h3>Select a location to see details</h3>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        // Initialize map with Kabarak University coordinates
+        var map = L.map('map').setView([-0.3896, 36.0970], 16);
+        
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Add campus locations
+        var locations = [
+            {% for location in locations %}
+            {
+                name: "{{ location[0] }}",
+                type: "{{ location[1] }}",
+                lat: {{ location[2] }},
+                lng: {{ location[3] }},
+                description: "{{ location[4] }}",
+                building_image: "{{ location[5] }}"
+            },
+            {% endfor %}
+        ];
+
+        // Add markers to map
+        locations.forEach(function(location) {
+            var marker = L.marker([location.lat, location.lng]).addTo(map);
+            
+            marker.bindPopup(`
+                <div style="text-align: center; min-width: 200px;">
+                    <h3>${location.name}</h3>
+                    <p>${location.description}</p>
+                    <button onclick="showLocationDetails('${location.name}')" 
+                            style="background: #8B5FBF; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+                        View Details
+                    </button>
+                </div>
+            `);
+            
+            // Highlight if this location was requested
+            {% if highlight %}
+            if ("{{ highlight }}" === location.name.replace(' ', '_')) {
+                map.setView([location.lat, location.lng], 18);
+                marker.openPopup();
+            }
+            {% endif %}
+        });
+
+        function showLocationDetails(locationName) {
+            const location = locations.find(loc => loc.name === locationName);
+            if (location) {
+                document.getElementById('locationInfo').innerHTML = `
+                    <h3>${location.name}</h3>
+                    <p><strong>Type:</strong> ${location.type.replace('_', ' ')}</p>
+                    <p><strong>Description:</strong> ${location.description}</p>
+                    <p><strong>Coordinates:</strong> ${location.lat.toFixed(4)}, ${location.lng.toFixed(4)}</p>
+                    <div style="margin-top: 15px;">
+                        <a href="https://maps.google.com/?q=${location.lat},${location.lng}" 
+                           target="_blank" 
+                           style="background: #4285F4; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; margin-right: 10px;">
+                            🗺️ Open in Google Maps
+                        </a>
+                        <a href="{{ url_for('get_directions_route', location_name='') }}${location.name.replace(' ', '_')}" 
+                           style="background: #34A853; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;">
+                            🚶 Get Directions
+                        </a>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
