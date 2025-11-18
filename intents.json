@@ -1,0 +1,24 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning", "Good evening"],
+      "responses": ["Hello! How can I help you today?", "Hi there! Need any assistance?"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you later", "Goodbye"],
+      "responses": ["Goodbye! Have a great day.", "See you soon!"]
+    },
+    {
+      "tag": "campus_info",
+      "patterns": ["Where is the library?", "How do I find the cafeteria?", "Where is the lab?"],
+      "responses": ["The library is near the main hall.", "The cafeteria is behind the student center."]
+    },
+    {
+      "tag": "timetable",
+      "patterns": ["What is today’s timetable?"]
+    }
+]
+
+}

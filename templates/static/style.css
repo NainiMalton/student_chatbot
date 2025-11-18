@@ -1,0 +1,113 @@
+/* Background and layout */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  color: #f4f4f4;
+}
+
+/* Chat container */
+.container {
+  width: 400px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  color: #00ffff;
+  font-family: "Orbitron", sans-serif;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px cyan;
+}
+
+/* Chatbox */
+#chatbox {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 15px;
+  overflow-y: auto;
+  height: 350px;
+  scroll-behavior: smooth;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+/* Bot messages */
+.botText span {
+  display: inline-block;
+  background: #1a73e8;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 20px 20px 20px 0;
+  margin: 5px 0;
+  box-shadow: 0 0 8px rgba(26, 115, 232, 0.7);
+}
+
+/* User messages */
+.userText {
+  text-align: right;
+}
+.userText span {
+  display: inline-block;
+  background: #ff4081;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 20px 20px 0 20px;
+  margin: 5px 0;
+  box-shadow: 0 0 8px rgba(255, 64, 129, 0.7);
+}
+
+/* Input area */
+.input-area {
+  display: flex;
+  margin-top: 15px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 15px;
+}
+
+.input-area button {
+  background: linear-gradient(135deg, #ff0000, #ff4081);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  margin-left: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: "Orbitron", sans-serif;
+  transition: all 0.3s ease;
+}
+
+.input-area button:hover {
+  background: linear-gradient(135deg, #ff4081, #ff0000);
+  box-shadow: 0 0 15px #ff4081;
+  transform: scale(1.05);
+}
+
+/* Scrollbar styling */
+#chatbox::-webkit-scrollbar {
+  width: 8px;
+}
+#chatbox::-webkit-scrollbar-thumb {
+  background: #00ffff;
+  border-radius: 10px;
+}

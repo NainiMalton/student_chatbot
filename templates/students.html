@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+    <style>
+        body { background-color: #000; color: #00aaff; font-family: Arial; text-align: center; }
+        table { margin: 30px auto; border-collapse: collapse; width: 80%; }
+        th, td { border: 1px solid #00aaff; padding: 10px; }
+        th { background-color: #111; }
+        a { color: red; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h2>Registered Students</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.course }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/add">+ Add New Student</a>
+</body>
+</html>
