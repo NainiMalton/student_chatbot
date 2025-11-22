@@ -135,9 +135,9 @@
             font-weight: 500;
         }
 
-        button {
+        /* Unified Button Styles */
+        .btn {
             padding: 15px 35px;
-            background: linear-gradient(135deg, #8B5FBF, #E83F8F);
             color: white;
             border: none;
             border-radius: 12px;
@@ -147,9 +147,13 @@
             font-weight: bold;
             position: relative;
             overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            min-width: 180px;
         }
 
-        button::before {
+        .btn::before {
             content: '';
             position: absolute;
             top: 0;
@@ -160,13 +164,29 @@
             transition: left 0.5s;
         }
 
-        button:hover::before {
+        .btn:hover::before {
             left: 100%;
         }
 
-        button:hover {
+        .btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 10px 25px rgba(139, 95, 191, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B5FBF, #E83F8F);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #E83F8F, #FF7E5F);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
         }
 
         .error {
@@ -203,6 +223,20 @@
             margin-bottom: 1.5rem;
             text-align: center;
             font-size: 1.8rem;
+        }
+
+        .timetable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .timetable-info {
+            color: #8B5FBF;
+            font-weight: bold;
         }
 
         table {
@@ -262,6 +296,16 @@
             .section-title {
                 font-size: 2rem;
             }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
         }
     </style>
 </head>
@@ -308,13 +352,30 @@
                         Accepted formats: CSV, Excel (.xlsx, .xls), Word (.docx)
                     </div>
                 </div>
-                <button type="submit">Upload Timetable</button>
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-primary">Upload Timetable</button>
+                    {% if timetable %}
+                    <a href="{{ url_for('delete_timetable', timetable_id=timetable[0][0]) if timetable and timetable[0] }}" 
+                       class="btn btn-danger" 
+                       onclick="return confirm('Are you sure you want to delete your timetable? This action cannot be undone.')">
+                        Delete Current Timetable
+                    </a>
+                    {% endif %}
+                </div>
             </form>
         </div>
 
         <!-- Timetable Display -->
         <div class="timetable-display">
-            <h2>My Timetable</h2>
+            <div class="timetable-header">
+                <h2>My Timetable</h2>
+                {% if timetable %}
+                <div class="timetable-info">
+                    Uploaded: {{ timetable[0][2] if timetable and timetable[0] }}
+                </div>
+                {% endif %}
+            </div>
+            
             {% if timetable %}
                 <table>
                     <thead>
@@ -323,19 +384,29 @@
                             <th>Day</th>
                             <th>Time</th>
                             <th>Subject</th>
+                            <th>Room</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for entry in timetable %}
                         <tr>
                             <td>{{ loop.index }}</td>
-                            <td>{{ entry[2] }}</td>
-                            <td>{{ entry[3] }}</td>
-                            <td>{{ entry[1] }}</td>
+                            <td>{{ entry[3] if entry|length > 3 else 'N/A' }}</td>
+                            <td>{{ entry[4] if entry|length > 4 else 'N/A' }}</td>
+                            <td>{{ entry[5] if entry|length > 5 else 'N/A' }}</td>
+                            <td>{{ entry[6] if entry|length > 6 else 'N/A' }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
+                
+                <div class="action-buttons" style="margin-top: 2rem;">
+                    <a href="{{ url_for('delete_timetable', timetable_id=timetable[0][0]) if timetable and timetable[0] }}" 
+                       class="btn btn-danger" 
+                       onclick="return confirm('Are you sure you want to delete your timetable? This action cannot be undone.')">
+                        Delete Current Timetable
+                    </a>
+                </div>
             {% else %}
                 <div class="no-data">
                     <h3>No Timetable Uploaded Yet</h3>
@@ -355,6 +426,18 @@
                 fileInfo.style.color = '#2c5530';
                 fileInfo.style.fontWeight = 'bold';
             }
+        });
+
+        // Add confirmation for delete action
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteButtons = document.querySelectorAll('.btn-danger');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (!confirm('Are you sure you want to delete your timetable? This action cannot be undone.')) {
+                        e.preventDefault();
+                    }
+                });
+            });
         });
     </script>
 </body>

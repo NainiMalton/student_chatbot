@@ -79,20 +79,27 @@
       ]
     },
     {
-      "tag": "classes",
-      "patterns": [
-        "When is my programming class?",
-        "Computer science timetable",
-        "Business classes schedule",
-        "Nursing lectures",
-        "Education courses timetable"
-      ],
-      "responses": [
-        "I can help you find class schedules! Check your personal timetable in the Timetable section, or ask about specific courses and I'll guide you to the right information.",
-        "For detailed class schedules, please visit the Timetable section where you can view and manage your personal schedule.",
-        "Class schedules vary by program and year. You can check the general timetable notice boards or set up your personal timetable in our system."
-      ]
-    },
+  "tag": "classes",
+  "patterns": [
+    "When is my programming class?",
+    "Computer science timetable",
+    "Business classes schedule",
+    "Nursing lectures",
+    "Education courses timetable",
+    "When is my class?",
+    "What is my schedule?",
+    "Show my timetable",
+    "When is COMP",
+    "When is INTE",
+    "Class schedule",
+    "My classes"
+  ],
+  "responses": [
+    "I can help you find class schedules! Check your personal timetable in the Timetable section, or ask about specific courses and I'll guide you to the right information.",
+    "For detailed class schedules, please visit the Timetable section where you can view and manage your personal schedule.",
+    "Class schedules vary by program and year. You can check the general timetable notice boards or set up your personal timetable in our system."
+  ]
+},
     {
       "tag": "help",
       "patterns": [
