@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Chatbot | Kabarak University</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    /* Body styling */
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #add8e6);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Chat container */
+    .container {
+      background: rgba(0, 0, 70, 0.8);
+      border-radius: 20px;
+      padding: 30px;
+      width: 400px;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      color: white;
+    }
+
+    .title {
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      font-size: 24px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* Chatbox styling */
+    #chatbox {
+      background: rgba(255, 255, 255, 0.9);
+      color: #000;
+      border-radius: 12px;
+      padding: 10px;
+      height: 320px;
+      overflow-y: auto;
+      text-align: left;
+      margin-bottom: 15px;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    /* Bot and user messages */
+    .botText span {
+      background-color: #ffb6c1;
+      color: #000;
+      padding: 8px 12px;
+      border-radius: 15px;
+      display: inline-block;
+      margin: 5px 0;
+    }
+
+    .userText {
+      text-align: right;
+    }
+
+    .userText span {
+      background-color: #007bff;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 15px;
+      display: inline-block;
+      margin: 5px 0;
+    }
+
+    /* Input area */
+    .input-area {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #userInput {
+      width: 70%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    #sendBtn {
+      background-color: #ff4d4d;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #sendBtn:hover {
+      background-color: #cc0000;
+      transform: scale(1.05);
+    }
+
+    /* Scrollbar */
+    #chatbox::-webkit-scrollbar {
+      width: 6px;
+    }
+    #chatbox::-webkit-scrollbar-thumb {
+      background-color: #ff69b4;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">🎓 Kabarak Student Chatbot</h1>
+
+    <div id="chatbox">
+      <p class="botText"><span>Hello 👋! I’m your Kabarak assistant.<br>How can I help you today?</span></p>
+    </div>
+
+    <div class="input-area">
+      <input id="userInput" type="text" placeholder="Type your message..." autocomplete="off" />
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const sendBtn = document.getElementById("sendBtn");
+    const userInput = document.getElementById("userInput");
+    const chatbox = document.getElementById("chatbox");
+
+    function addMessage(sender, text) {
+      const message = document.createElement("p");
+      message.className = sender === "user" ? "userText" : "botText";
+      message.innerHTML = `<span>${text}</span>`;
+      chatbox.appendChild(message);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    sendBtn.addEventListener("click", () => {
+      const message = userInput.value.trim();
+      if (!message) return;
+      addMessage("user", message);
+      userInput.value = "";
+
+      fetch("/get", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      })
+      .then(res => res.json())
+      .then(data => {
+        addMessage("bot", data.reply);
+      });
+    });
+
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendBtn.click();
+    });
+  </script>
+</body>
+</html>
