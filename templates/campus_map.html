@@ -41,6 +41,14 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
             background: white;
         }
+
+        .instructions {
+            margin-top: 10px;
+            background: #ffe6f0;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
         
         .search-box {
             display: flex;
@@ -200,11 +208,11 @@
         <nav>
             <div class="logo">SMART CAMPUS</div>
             <ul class="nav-links">
-                <li><a href="{{ url_for('home') }}">Home</a></li>
-                <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
-                <li><a href="{{ url_for('campus_map') }}">Campus Map</a></li>
-                <li><a href="{{ url_for('timetable') }}">Timetable</a></li>
-                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Chatbot</a></li>
+                <li><a href="#">Campus Map</a></li>
+                <li><a href="#">Timetable</a></li>
+                <li><a href="#">Logout</a></li>
             </ul>
         </nav>
     </header>
@@ -212,6 +220,9 @@
     <div class="container">
         <h1 style="color: #9400D3;">Kabarak University Interactive Campus Map</h1>
         <p>Click on any building to see details and get directions</p>
+        <div class="instructions">
+            <strong>Tip:</strong> Use mouse wheel or pinch gestures to zoom in/out. Drag the map to explore campus buildings.
+        </div>
         
         <div class="content">
             <div class="search-panel">
@@ -246,300 +257,114 @@
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <script>
-        // Initialize map with Kabarak University Main Campus coordinates - ZOOMED IN PROPERLY
-        var map = L.map('map').setView([-0.3895, 36.0972], 17); // Increased zoom level to 17
-        
-        // Add OpenStreetMap tiles
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap contributors'
-        }).addTo(map);
+    var map = L.map('map');
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
 
-        // Kabarak University MAIN CAMPUS buildings (University proper)
-        var locations = [
-            {
-                name: "Main Library",
-                type: "library",
-                lat: -0.3895,
-                lng: 36.0972,
-                description: "Central university library with extensive academic collections"
-            },
-            {
-                name: "Administration Block", 
-                type: "administration",
-                lat: -0.3890,
-                lng: 36.0975,
-                description: "Vice Chancellor's office, Registrar, and main administration"
-            },
-            {
-                name: "Science & Technology Building",
-                type: "academic",
-                lat: -0.3900,
-                lng: 36.0968,
-                description: "Faculty of Science and Technology departments"
-            },
-            {
-                name: "Lecture Theater Complex",
-                type: "lecture_theater", 
-                lat: -0.3892,
-                lng: 36.0969,
-                description: "Main lecture theaters LT1, LT2, and LT3"
-            },
-            {
-                name: "School of Business & Economics",
-                type: "academic",
-                lat: -0.3896,
-                lng: 36.0965,
-                description: "Business School classrooms and offices"
-            },
-            {
-                name: "School of Education",
-                type: "academic",
-                lat: -0.3898,
-                lng: 36.0970,
-                description: "Education department offices and classrooms"
-            },
-            {
-                name: "ICT Center",
-                type: "academic",
-                lat: -0.3897,
-                lng: 36.0973,
-                description: "Computer labs and technology services"
-            },
-            {
-                name: "Students Center",
-                type: "student_services",
-                lat: -0.3893,
-                lng: 36.0978,
-                description: "Student affairs, counseling, and activities"
-            },
-            {
-                name: "University Cafeteria",
-                type: "cafeteria",
-                lat: -0.3905,
-                lng: 36.0978,
-                description: "Main dining hall for students and staff"
-            },
-            {
-                name: "Health Services",
-                type: "medical",
-                lat: -0.3902,
-                lng: 36.0980,
-                description: "University medical clinic"
-            },
-            {
-                name: "Sports Complex",
-                type: "sports",
-                lat: -0.3910,
-                lng: 36.0982,
-                description: "University gymnasium and sports facilities"
-            },
-            {
-                name: "Hostels - Male",
-                type: "residence",
-                lat: -0.3912,
-                lng: 36.0983,
-                description: "Male student residence halls"
-            },
-            {
-                name: "Hostels - Female", 
-                type: "residence",
-                lat: -0.3914,
-                lng: 36.0984,
-                description: "Female student residence halls"
-            },
-            {
-                name: "University Chapel",
-                type: "chapel",
-                lat: -0.3891,
-                lng: 36.0976,
-                description: "Main university chapel for spiritual activities"
-            }
-        ];
+    var locations = [
+        {name: "Main Library", type:"library", lat:-0.16722323769455694, lng:35.96498999717054, description:"Central university library with extensive academic collections"},
+        {name: "Administration Block", type:"administration", lat:-0.167200, lng:35.965050, description:"Vice Chancellor's office, Registrar, and main administration"},
+        {name: "Science & Technology Building", type:"academic", lat:-0.167250, lng:35.964950, description:"Faculty of Science and Technology departments"},
+        {name: "Lecture Theater Complex", type:"lecture_theater", lat:-0.167180, lng:35.964980, description:"Main lecture theaters LT1, LT2, and LT3"},
+        {name: "School of Business & Economics", type:"academic", lat:-0.167230, lng:35.964920, description:"Business School classrooms and offices"},
+        {name: "School of Education", type:"academic", lat:-0.167240, lng:35.964940, description:"Education department offices and classrooms"},
+        {name: "ICT Center", type:"academic", lat:-0.167220, lng:35.964970, description:"Computer labs and technology services"},
+        {name: "Students Center", type:"student_services", lat:-0.167210, lng:35.964990, description:"Student affairs, counseling, and activities"},
+        {name: "University Cafeteria", type:"cafeteria", lat:-0.167260, lng:35.964960, description:"Main dining hall for students and staff"},
+        {name: "Health Services", type:"medical", lat:-0.167270, lng:35.965000, description:"University medical clinic"},
+        {name: "Sports Complex", type:"sports", lat:-0.167280, lng:35.965020, description:"University gymnasium and sports facilities"},
+        {name: "Hostels - Male", type:"residence", lat:-0.167300, lng:35.965030, description:"Male student residence halls"},
+        {name: "Hostels - Female", type:"residence", lat:-0.167320, lng:35.965040, description:"Female student residence halls"},
+        {name: "University Chapel", type:"chapel", lat:-0.167190, lng:35.964980, description:"Main university chapel for spiritual activities"}
+    ];
 
-        let markers = [];
-        let selectedMarker = null;
+    let markers = [], selectedLocation = null;
+    const locationList = document.getElementById('location-list');
 
-        // Populate location list
-        const locationList = document.getElementById('location-list');
-        locations.forEach(function(location, index) {
-            const li = document.createElement('li');
-            li.innerHTML = `<i class="fas fa-${getLocationIcon(location.type)}"></i> ${location.name}`;
-            li.setAttribute('data-location', location.name.replace(/ /g, '_'));
-            li.addEventListener('click', function() {
-                selectLocation(location.name);
-            });
-            locationList.appendChild(li);
+    // Only create markers when a location is selected
+    locations.forEach(location=>{
+        const li = document.createElement('li');
+        li.innerHTML = `<i class="fas fa-${getLocationIcon(location.type)}"></i> ${location.name}`;
+        li.setAttribute('data-location', location.name.replace(/ /g,'_'));
+        li.addEventListener('click',()=>selectLocation(location.name));
+        locationList.appendChild(li);
+    });
+
+    const campusBounds = L.latLngBounds(locations.map(loc=>[loc.lat, loc.lng]));
+    map.fitBounds(campusBounds);
+
+    function selectLocation(name){
+        selectedLocation=name;
+        const loc=locations.find(l=>l.name===name);
+        if(!loc) return;
+
+        document.getElementById('locationInfo').innerHTML = `
+            <h3>${loc.name}</h3>
+            <p><strong>Type:</strong> ${loc.type.replace('_',' ')}</p>
+            <p><strong>Description:</strong> ${loc.description}</p>
+            <p><strong>Coordinates:</strong> ${loc.lat.toFixed(4)}, ${loc.lng.toFixed(4)}</p>
+            <div class="action-buttons">
+                <a href="https://maps.google.com/?q=${loc.lat},${loc.lng}" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-external-link-alt"></i> Open in Google Maps
+                </a>
+            </div>
+        `;
+
+        map.setView([loc.lat, loc.lng],18);
+
+        // Remove all previous markers
+        markers.forEach(m=>map.removeLayer(m));
+        markers = [];
+
+        // Add only the selected marker
+        var marker = L.marker([loc.lat, loc.lng], {icon:L.divIcon({className:'selected-marker', html:'', iconSize:[30,30], iconAnchor:[15,15]})}).addTo(map);
+        marker.bindPopup(`<h3>${loc.name}</h3><p>${loc.description}</p>`);
+        markers.push(marker);
+
+        document.querySelectorAll('#location-list li').forEach(li=>{
+            if(li.getAttribute('data-location')===name.replace(/ /g,'_')) li.classList.add('active');
+            else li.classList.remove('active');
         });
+    }
 
-        let selectedLocation = null;
+    function getLocationIcon(type){
+        const icons={library:'book', administration:'landmark', lecture_theater:'chalkboard-teacher', academic:'graduation-cap', cafeteria:'utensils', medical:'first-aid', sports:'running', residence:'bed', student_services:'users', chapel:'place-of-worship'};
+        return icons[type]||'map-marker-alt';
+    }
 
-        // Add markers to map
-        locations.forEach(function(location) {
-            // Create custom red icon
-            var redIcon = L.divIcon({
-                className: 'red-marker',
-                html: '',
-                iconSize: [24, 24],
-                iconAnchor: [12, 12]
-            });
+    document.getElementById('search-btn').addEventListener('click', handleSearch);
+    document.getElementById('search-input').addEventListener('keyup', e=>{if(e.key==='Enter') handleSearch();});
 
-            var marker = L.marker([location.lat, location.lng], {icon: redIcon}).addTo(map);
-            
-            marker.bindPopup(`
-                <div style="text-align: center; min-width: 200px;">
-                    <h3>${location.name}</h3>
-                    <p>${location.description}</p>
-                    <button onclick="selectLocation('${location.name}')" 
-                            style="background: linear-gradient(135deg, #FF69B4, #9400D3); color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
-                        View Details
-                    </button>
-                </div>
-            `);
-            
-            // Store reference to marker and location
-            marker.locationName = location.name;
-            markers.push(marker);
-        });
-
-        function selectLocation(locationName) {
-            selectedLocation = locationName;
-            const location = locations.find(loc => loc.name === locationName);
-            if (location) {
-                // Update location info panel
-                document.getElementById('locationInfo').innerHTML = `
-                    <h3>${location.name}</h3>
-                    <p><strong>Type:</strong> ${location.type.replace('_', ' ')}</p>
-                    <p><strong>Description:</strong> ${location.description}</p>
-                    <p><strong>Coordinates:</strong> ${location.lat.toFixed(4)}, ${location.lng.toFixed(4)}</p>
-                    <div class="action-buttons">
-                        <a href="https://maps.google.com/?q=${location.lat},${location.lng}" 
-                           target="_blank" 
-                           class="btn btn-primary">
-                            <i class="fas fa-external-link-alt"></i> Open in Google Maps
-                        </a>
-                    </div>
-                `;
-                
-                // Center map on selected location with proper zoom
-                map.setView([location.lat, location.lng], 18);
-                
-                // Highlight selected location in list
-                const listItems = document.querySelectorAll('.location-list li');
-                listItems.forEach(item => {
-                    if (item.getAttribute('data-location') === location.name.replace(/ /g, '_')) {
-                        item.classList.add('active');
-                    } else {
-                        item.classList.remove('active');
-                    }
-                });
-                
-                // Highlight selected marker with animation
-                markers.forEach(marker => {
-                    if (marker.locationName === locationName) {
-                        // Create selected marker icon
-                        var selectedIcon = L.divIcon({
-                            className: 'selected-marker',
-                            html: '',
-                            iconSize: [30, 30],
-                            iconAnchor: [15, 15]
-                        });
-                        marker.setIcon(selectedIcon);
-                        marker.openPopup();
-                    } else {
-                        // Reset other markers to normal
-                        var normalIcon = L.divIcon({
-                            className: 'red-marker',
-                            html: '',
-                            iconSize: [24, 24],
-                            iconAnchor: [12, 12]
-                        });
-                        marker.setIcon(normalIcon);
-                    }
-                });
+    function handleSearch(){
+        const query=document.getElementById('search-input').value.trim().toLowerCase();
+        if(!query) return;
+        let found=null;
+        for(const loc of locations){
+            if(loc.name.toLowerCase().includes(query)||loc.type.toLowerCase().includes(query)||loc.description.toLowerCase().includes(query)){
+                found=loc.name; break;
             }
         }
+        if(found){ selectLocation(found); document.getElementById('search-input').value=''; }
+        else alert('Location not found. Please try another search term.');
+    }
 
-        function getLocationIcon(type) {
-            const icons = {
-                'library': 'book',
-                'administration': 'landmark',
-                'lecture_theater': 'chalkboard-teacher',
-                'academic': 'graduation-cap',
-                'cafeteria': 'utensils',
-                'medical': 'first-aid',
-                'sports': 'running',
-                'residence': 'bed',
-                'student_services': 'users',
-                'chapel': 'place-of-worship'
-            };
-            return icons[type] || 'map-marker-alt';
-        }
+    document.getElementById('view-map-btn').addEventListener('click',()=>{
+        map.fitBounds(campusBounds);
+        markers.forEach(m=>map.removeLayer(m));
+        markers = [];
+        document.querySelectorAll('#location-list li').forEach(li=>li.classList.remove('active'));
+        document.getElementById('locationInfo').innerHTML = `
+            <h3>Select a location to see details</h3>
+            <p>Click on a building from the list or search for a location to view details and get directions.</p>`;
+    });
 
-        // Search functionality
-        document.getElementById('search-btn').addEventListener('click', handleSearch);
-        document.getElementById('search-input').addEventListener('keyup', function(e) {
-            if (e.key === 'Enter') handleSearch();
-        });
+    document.getElementById('get-directions-btn').addEventListener('click',()=>{
+        if(!selectedLocation) return alert('Please select a location first.');
+        const loc=locations.find(l=>l.name===selectedLocation);
+        if(loc) window.open(`https://maps.google.com/?q=${loc.lat},${loc.lng}`,'_blank');
+    });
 
-        function handleSearch() {
-            const query = document.getElementById('search-input').value.trim().toLowerCase();
-            if (query === '') return;
-            
-            let foundLocation = null;
-            for (const location of locations) {
-                if (location.name.toLowerCase().includes(query) || 
-                    location.type.toLowerCase().includes(query) ||
-                    location.description.toLowerCase().includes(query)) {
-                    foundLocation = location.name;
-                    break;
-                }
-            }
-            
-            if (foundLocation) {
-                selectLocation(foundLocation);
-                document.getElementById('search-input').value = '';
-            } else {
-                alert('Location not found. Please try another search term.');
-            }
-        }
-
-        // Button functionality
-        document.getElementById('view-map-btn').addEventListener('click', function() {
-            map.setView([-0.3895, 36.0972], 17); // Reset to default view
-            // Reset all markers to normal
-            markers.forEach(marker => {
-                var normalIcon = L.divIcon({
-                    className: 'red-marker',
-                    html: '',
-                    iconSize: [24, 24],
-                    iconAnchor: [12, 12]
-                });
-                marker.setIcon(normalIcon);
-            });
-            // Clear selection
-            const listItems = document.querySelectorAll('.location-list li');
-            listItems.forEach(item => item.classList.remove('active'));
-            document.getElementById('locationInfo').innerHTML = `
-                <h3>Select a location to see details</h3>
-                <p>Click on a building from the list or search for a location to view details and get directions.</p>
-            `;
-        });
-
-        document.getElementById('get-directions-btn').addEventListener('click', function() {
-            if (selectedLocation) {
-                const location = locations.find(loc => loc.name === selectedLocation);
-                if (location) {
-                    window.open(`https://maps.google.com/?q=${location.lat},${location.lng}`, '_blank');
-                }
-            } else {
-                alert('Please select a location first.');
-            }
-        });
-
-        // Initialize with first location selected
-        if (locations.length > 0) {
-            selectLocation(locations[0].name);
-        }
-    </script>
+    // Show first location by default
+    if(locations.length>0) selectLocation(locations[0].name);
+</script>
 </body>
 </html>
