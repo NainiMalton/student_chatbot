@@ -118,6 +118,10 @@ def get_chatbot_response(user_message, user_id=None):
 @app.route("/")
 def index():
     return render_template("index.html")
+@app.route("/test_page")
+def test_page():
+    return "<h1>Template is visible</h1>"
+
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -274,9 +278,15 @@ def add_student():
         return redirect(url_for("students"))
     
     return render_template("add_student.html", username=session["username"])
+@app.route("/test")
+def test():
+    return render_template("index.html")
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+print("🚀 Registered Routes:")
+for rule in app.url_map.iter_rules():
+    print(rule)
 
 if __name__ == "__main__":
     init_db()
