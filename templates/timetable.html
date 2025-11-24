@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Timetable - Kabarak University Assistant</title>
+    <title>Timetable - SMART CAMPUS</title>
     <style>
         * {
             margin: 0;
@@ -366,55 +366,59 @@
         </div>
 
         <!-- Timetable Display -->
-        <div class="timetable-display">
-            <div class="timetable-header">
-                <h2>My Timetable</h2>
-                {% if timetable %}
-                <div class="timetable-info">
-                    Uploaded: {{ timetable[0][2] if timetable and timetable[0] }}
-                </div>
-                {% endif %}
-            </div>
-            
-            {% if timetable %}
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Day</th>
-                            <th>Time</th>
-                            <th>Subject</th>
-                            <th>Room</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for entry in timetable %}
-                        <tr>
-                            <td>{{ loop.index }}</td>
-                            <td>{{ entry[3] if entry|length > 3 else 'N/A' }}</td>
-                            <td>{{ entry[4] if entry|length > 4 else 'N/A' }}</td>
-                            <td>{{ entry[5] if entry|length > 5 else 'N/A' }}</td>
-                            <td>{{ entry[6] if entry|length > 6 else 'N/A' }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-                
-                <div class="action-buttons" style="margin-top: 2rem;">
-                    <a href="{{ url_for('delete_timetable', timetable_id=timetable[0][0]) if timetable and timetable[0] }}" 
-                       class="btn btn-danger" 
-                       onclick="return confirm('Are you sure you want to delete your timetable? This action cannot be undone.')">
-                        Delete Current Timetable
-                    </a>
-                </div>
-            {% else %}
-                <div class="no-data">
-                    <h3>No Timetable Uploaded Yet</h3>
-                    <p>Upload your first timetable file using the form above to get started!</p>
-                </div>
-            {% endif %}
+        
+<!-- Timetable Display -->
+<div class="timetable-display">
+    <div class="timetable-header">
+        <h2>My Timetable</h2>
+        {% if timetables %}
+        <div class="timetable-info">
+            Uploaded: {{ timetables[0][2] }}
         </div>
+        {% endif %}
     </div>
+
+    {% if entries %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Subject</th>
+                    <th>Room</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in entries %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if timetables %}
+        <div class="action-buttons" style="margin-top: 2rem;">
+            <a href="{{ url_for('delete_timetable', timetable_id=timetables[0][0]) }}"
+               class="btn btn-danger"
+               onclick="return confirm('Are you sure you want to delete your timetable? This action cannot be undone?')">
+                Delete Current Timetable
+            </a>
+        </div>
+        {% endif %}
+
+    {% else %}
+        <div class="no-data">
+            <h3>No Timetable Uploaded Yet</h3>
+            <p>Upload your first timetable file using the form above to get started!</p>
+        </div>
+    {% endif %}
+</div>
 
     <script>
         const fileInput = document.getElementById('timetable_file');

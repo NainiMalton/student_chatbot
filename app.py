@@ -333,39 +333,62 @@ def timetable():
     c = conn.cursor()
 
     if request.method == "POST":
-        # file upload flow
         if "timetable_file" not in request.files:
             flash("No file part", "error")
             return redirect(request.url)
+
         file = request.files["timetable_file"]
         if file.filename == "":
             flash("No file selected", "error")
             return redirect(request.url)
+
         if file and allowed_file(file.filename):
             filename = secure_filename(file.filename)
             file_path = os.path.join(app.config["UPLOAD_FOLDER"], filename)
             file.save(file_path)
 
             upload_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            c.execute("INSERT INTO timetables (user_id, filename, file_path, upload_date) VALUES (?, ?, ?, ?)",
-                      (session["user_id"], filename, file_path, upload_date))
+            c.execute(
+                "INSERT INTO timetables (user_id, filename, file_path, upload_date) VALUES (?, ?, ?, ?)",
+                (session["user_id"], filename, file_path, upload_date)
+            )
             timetable_id = c.lastrowid
             conn.commit()
 
-            # parse and save entries
             entries = parse_timetable_file(file_path, filename)
             if entries:
                 save_timetable_entries(timetable_id, entries)
+
             flash("Timetable uploaded and parsed.", "success")
         else:
             flash("Invalid file type", "error")
+
         return redirect(url_for("timetable"))
 
+    # fetch uploaded files
     c.execute("SELECT id, filename, upload_date FROM timetables WHERE user_id=?", (session["user_id"],))
     timetables = c.fetchall()
-    conn.close()
-    return render_template("timetable.html", timetables=timetables, username=session.get("username"))
 
+    # fetch parsed entries
+   # fetch parsed entries for this user's timetable(s)
+    c.execute("""
+    SELECT te.day, te.time, te.subject, te.room
+    FROM timetable_entries te
+    JOIN timetables t ON te.timetable_id = t.id
+    WHERE t.user_id=?
+    ORDER BY te.day, te.time
+""", (session["user_id"],))
+    entries = c.fetchall()
+
+
+    conn.close()
+
+    return render_template(
+        "timetable.html",
+        timetables=timetables,
+        entries=entries,
+        username=session.get("username")
+    )
 @app.route("/campus_map")
 def campus_map():
     if "user_id" not in session:
@@ -410,6 +433,29 @@ def add_student():
         return redirect(url_for("students"))
     return render_template("add_student.html", username=session.get("username"))
 
+@app.route("/timetable/delete/<int:timetable_id>", methods=["POST", "GET"])
+def delete_timetable(timetable_id):
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    conn = get_db_conn()
+    c = conn.cursor()
+
+    # make sure this timetable belongs to the logged-in user
+    c.execute("SELECT id FROM timetables WHERE id=? AND user_id=?", (timetable_id, session["user_id"]))
+    timetable = c.fetchone()
+    if timetable:
+        # delete entries first
+        c.execute("DELETE FROM timetable_entries WHERE timetable_id=?", (timetable_id,))
+        # delete the timetable
+        c.execute("DELETE FROM timetables WHERE id=?", (timetable_id,))
+        conn.commit()
+        flash("Timetable deleted successfully.", "success")
+    else:
+        flash("Timetable not found or not authorized.", "error")
+
+    conn.close()
+    return redirect(url_for("timetable"))
 
 # ----------------- START -----------------
 if __name__ == "__main__":
